@@ -14,7 +14,7 @@
 #   --aspect=4:3|16:9|stretch|source   shape of the mirrored picture (default 4:3)
 #   --fps=N                     mirror frame rate (default 60; 30 halves the CPU use)
 #   --no-mirror                 only enable the display, do not install the mirror service
-#   --version=TAG               install a specific release instead of the latest
+#   --version=REF               install from a branch, tag or commit instead of main
 #   --reboot                    reboot at the end without asking
 #   --uninstall                 remove the mirror service and the display setting
 set -eu
@@ -27,7 +27,7 @@ ROTATE="90"
 ASPECT="4:3"
 FPS="60"
 MIRROR=1
-VERSION="latest"
+VERSION="main"
 REBOOT=0
 UNINSTALL=0
 
@@ -129,11 +129,7 @@ NEED_REBOOT=1
 
 # ---------------- mirror ----------------
 if [ "$MIRROR" -eq 1 ]; then
-    if [ "$VERSION" = "latest" ]; then
-        BASE="https://github.com/$REPO/releases/latest/download"
-    else
-        BASE="https://github.com/$REPO/releases/download/$VERSION"
-    fi
+    BASE="https://raw.githubusercontent.com/$REPO/$VERSION/bin"
     TMPD="$(mktemp -d)"
     trap 'rm -rf "$TMPD"' EXIT
     say "Downloading dsi-mirror ($VERSION)"

@@ -17,7 +17,12 @@ $(BIN): src/dsi-mirror.c
 $(BIN).sha256: $(BIN)
 	sha256sum $(BIN) > $@
 
+bin: $(BIN) $(BIN).sha256
+	mkdir -p bin
+	cp $(BIN) bin/$(BIN)
+	cd bin && sha256sum $(BIN) > $(BIN).sha256
+
 clean:
 	rm -f $(BIN) $(BIN).sha256
 
-.PHONY: all clean
+.PHONY: all bin clean

@@ -13,7 +13,7 @@ The HDMI output is not changed in any way. `dsi-mirror` only *reads* the HDMI pi
 
 - Raspberry Pi 5 running 64-bit ReplayOS
 - A DSI display, tested with the **Raspberry Pi Touch Display 2 (7")**. Touch Display 2 (5"), the original 7" Touch Display, and other panels via `--overlay=` should work but are untested.
-- Network access on the Pi, to download the release from GitHub
+- Network access on the Pi, to download the files from GitHub
 - SSH access to the Pi as root
 
 ## Install
@@ -51,7 +51,7 @@ You can run the installer again at any time with different options. It replaces 
 | `--aspect=` | `4:3`, `16:9`, any `W:H`, `stretch`, `source` | `4:3` | Shape of the picture on the touchscreen. `source` uses the HDMI mode's own shape. That's wrong for "super resolution" modes like 2560×240, so `4:3` suits most retro systems. |
 | `--fps=` | number | `60` | Mirror frame rate. `30` halves the CPU use. |
 | `--no-mirror` | | | Only enable the touchscreen, without installing the mirror |
-| `--version=` | release tag | latest | Install a specific release |
+| `--version=` | branch, tag or commit | `main` | Install from a specific version of this repository |
 | `--reboot` | | | Reboot automatically when a reboot is needed |
 | `--uninstall` | | | Remove the mirror and the display setting |
 
@@ -98,11 +98,12 @@ The installer saves a copy of your original config as `/boot/firmware/config.use
 
 ## Building from source
 
-The release binary is built with:
+ReplayOS has no compiler, so the installer downloads the prebuilt binary from `bin/`, together with its SHA-256 checksum. To rebuild it:
 
 ```sh
 sudo apt install gcc-aarch64-linux-gnu   # Debian/Ubuntu cross compiler
 make                                     # produces dsi-mirror-aarch64 and its .sha256
+make bin                                 # copies both into bin/ for committing
 ```
 
 Run `./dsi-mirror-aarch64 --help` on the Pi for its options. The `-v` option prints what it is mirroring.
