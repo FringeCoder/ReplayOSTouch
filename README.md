@@ -78,7 +78,13 @@ The installer saves a copy of your original config as `/boot/firmware/config.use
 
 - **The touchscreen backlight is on, but it shows nothing:** check that the mirror is running with `systemctl status dsi-mirror` and `journalctl -u dsi-mirror`.
 - **`no DSI display device found`, or `dmesg` shows `EREMOTEIO` / error `-121`:** the Pi can't talk to the panel. Usually the ribbon is in the other connector, so rerun with the other `--port=`. Otherwise reseat the cable.
-- **The picture is upside down or sideways:** rerun with a different `--rotate=`.
+- **The picture is upside down:** the default is `--rotate=90`. Rerun the installer with `270` to turn it the other way. This takes effect immediately, without a reboot:
+
+  ```sh
+  curl -fsSL https://raw.githubusercontent.com/FringeCoder/ReplayOSTouch/main/install.sh | sh -s -- --rotate=270
+  ```
+
+  If the picture is sideways, use `--rotate=0` or `--rotate=180`. If you installed with other options, such as `--display=` or `--port=`, repeat them in the same command.
 - **Emulators slow down:** rerun with `--fps=30`.
 - **It stopped working after a ReplayOS update:** a system update may replace the system partition, which removes `/usr/local/bin/dsi-mirror` and the service. The display setting in `config.user.txt` survives. Run the install command again.
 
